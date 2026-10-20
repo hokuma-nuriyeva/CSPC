@@ -70,3 +70,15 @@ Create the environment for a given lab:
 **Bonus (2D Trajectory):**
 - Analyzed 2D plane motion from `trajectory.csv` using $v_x = \frac{dx}{dt}$ and $v_y = \frac{dy}{dt}$.
 - Computed total speed $s = \sqrt{v_x^2 + v_y^2}$ over time and plotted the spatial trajectory.
+
+---
+
+## PW3 --- Data, Distributions, Testing, and Causation
+
+**Session 1 (Heart Disease):**
+- Variables `age`, `chol`, `trestbps`, and `thalach` were tested for normality using Shapiro-Wilk test. All p-values were < 0.05, showing non-normal distributions.
+
+**Session 2 (Conclusions & Chemical Mystery):**
+- **Heart Disease Difference:** Patients with heart disease have significantly lower maximum heart rate (`thalach`) compared to healthy individuals (p < 0.001).
+- **Correlation:** Age and `thalach` share a moderate negative correlation ($r \approx -0.40$); max heart rate decreases with age.
+- **Chemical Causation:** Naive correlation makes one chemical look strongly linked to malignancy. However, when controlling for `pollution_index`, the false correlation disappears, revealing the true driver.
