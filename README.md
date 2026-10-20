@@ -75,10 +75,14 @@ Create the environment for a given lab:
 
 ## PW3 --- Data, Distributions, Testing, and Causation
 
-**Session 1 (Heart Disease):**
-- Variables `age`, `chol`, `trestbps`, and `thalach` were tested for normality using Shapiro-Wilk test. All p-values were < 0.05, showing non-normal distributions.
+### Session 1: Normality & Distribution Analysis
+- **Normality Verdicts:** Shapiro-Wilk tests for `age` (p=0.0061), `chol` (p<0.0001), `trestbps` (p<0.0001), and `thalach` (p<0.0001) all yielded p-values < 0.05.
+- **Reasoning:** None of the key continuous variables follow a strict normal distribution, which guided our choice toward non-parametric testing methods in Session 2.
 
-**Session 2 (Conclusions & Chemical Mystery):**
-- **Heart Disease Difference:** Patients with heart disease have significantly lower maximum heart rate (`thalach`) compared to healthy individuals (p < 0.001).
-- **Correlation:** Age and `thalach` share a moderate negative correlation ($r \approx -0.40$); max heart rate decreases with age.
-- **Chemical Causation:** Naive correlation makes one chemical look strongly linked to malignancy. However, when controlling for `pollution_index`, the false correlation disappears, revealing the true driver.
+### Session 2: Statistical Inference & Causation Analysis
+- **Heart-rate Comparison (Task 4):** A Mann-Whitney U test showed a statistically significant difference in max heart rate (`thalach`) between healthy patients (~158 bpm) and heart disease patients (~139 bpm) with p < 0.0001. Healthy individuals reach significantly higher max heart rates.
+- **Age / Heart-rate Relationship (Task 5):** Moderate negative correlation (Pearson r = -0.398, Spearman rho = -0.398, p < 0.0001). Maximum heart rate predictably decreases with age.
+- **Chemical Mystery (Tasks 6 & 7):**
+  - *Naive Conclusion:* Naive pairwise correlations with `malignancy` suggested a strong link with Cadmium.
+  - *Controlled Conclusion:* After controlling for the confounding variable (`pollution_index` restricted to 40–60), the correlation between Cadmium and Malignancy vanished, while Benzene retained a true, consistent direct association with malignancy.
+  - *Mechanism:* `pollution_index` acted as a confounder that artificially inflated Cadmium's apparent effect in the naive analysis.
