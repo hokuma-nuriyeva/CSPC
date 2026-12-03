@@ -1,0 +1,4 @@
+Method,Agreement_Score,Correctly_Grouped
+Scaled (13 features),0.9663,172
+Raw Unscaled (13 features),0.7022,125
+Scaled PCA (PC1-PC2 only),0.9663,172
