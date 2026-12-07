@@ -1,0 +1,4 @@
+=== Earthquake Summary ===
+seismogram_A.csv: t_P=108.42s, t_S=144.08s, R=306.13 km, PGV=1.5105 cm/s, M=6.66
+seismogram_B.csv: t_P=84.25s, t_S=102.43s, R=156.07 km, PGV=0.5711 cm/s, M=5.36
+Closer: seismogram_B.csv (156.07 km) | Stronger: seismogram_A.csv (M=6.66)

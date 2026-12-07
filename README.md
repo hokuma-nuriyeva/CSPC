@@ -149,3 +149,18 @@ text = """
 with open("README.md", "a") as f:
     f.write(text)
 print("README.md updated successfully!")
+
+---
+
+## PW5 — Seismic Signal Analysis, Filtering & Magnitude Estimation
+
+### Summary of Results (`PW5/results/events.csv`)
+| Record | $t_P$ (s) | $t_S$ (s) | Epicentral Distance $R$ (km) | PGV (cm/s) | Local Magnitude $M$ |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| `seismogram_A.csv` | 108.42 | 144.08 | 306.13 | 1.5105 | 6.66 |
+| `seismogram_B.csv` | 84.25 | 102.43 | 156.07 | 0.5711 | 5.36 |
+
+### Key Conclusions
+* **Spectral Filtering (0.5–10 Hz):** Raw records contain strong low-frequency background microseism noise ($< 0.5\text{ Hz}$) and high-frequency instrument noise ($> 10\text{ Hz}$). Zeroing out frequencies outside $[0.5, 10]\text{ Hz}$ in the FFT domain isolates the earthquake body waves without phase distortion.
+* **Phase Picking & Distance:** Using smoothed signal envelopes ($0.5\text{ s}$ moving window), P-waves are detected first on the vertical channel ($Z$), followed by higher-amplitude S-waves on the horizontal components ($H = \sqrt{N^2 + E^2}$). Event B occurred closer to the station ($156.07\text{ km}$ vs. $306.13\text{ km}$), whereas Event A was significantly stronger ($M = 6.66$ vs. $M = 5.36$).
+* **Reproducible Pipeline:** Automated end-to-end via `PW5/Snakefile` (`analyse.py` $\rightarrow$ `events.csv` $\rightarrow$ `report.py` $\rightarrow$ `report.txt`).
